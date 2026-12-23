@@ -1,0 +1,12 @@
+{
+  "servers": {
+    "vacation": {
+      "type": "stdio",
+      "command": "${workspaceFolder}/.venv/bin/python",
+      "args": ["${workspaceFolder}/server.py"],
+      "env": {
+        "VACATION_USER_ID": "E001"
+      }
+    }
+  }
+}
