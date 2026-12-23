@@ -130,7 +130,9 @@ def calculate_balance(conn: sqlite3.Connection, employee_id: str, on_date: date)
 
 class VacationBalance(BaseModel):
     on_date: date = Field(description="Дата, на которую посчитан остаток")
-    balance: float = Field(description="Остаток дней на on_date, один знак после запятой")
+    balance: float = Field(description="Остаток дней на on_date без учёта заявок на согласовании. "
+    "Если pending_days больше нуля, не называй это значение «доступно»: "
+    "после согласования заявок останется balance минус pending_days.")
     pending_days: int = Field(description="Дней в заявках на согласовании; из balance не вычтены")
     annual_entitlement: int = Field(description="Дней отпуска в год: 28 или 28 + дополнительные")
 
